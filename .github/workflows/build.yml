@@ -1,4 +1,4 @@
-name: Build VLab APK
+name: Build Sajjad Ali Hospital APK
 
 on:
   workflow_dispatch:
@@ -7,11 +7,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract project
-        run: unzip -o VLab_Android_Project-1.zip
+      - name: Extract Hospital Game
+        run: unzip -o Sajjad_Hospital_Android_Project.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -26,11 +27,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+      - name: Build Hospital APK
         working-directory: VLab_Android_Project
         run: gradle assembleDebug
 
+      - name: Rename APK
+        run: cp VLab_Android_Project/app/build/outputs/apk/debug/app-debug.apk Sajjad_Ali_Hospital.apk
+
       - uses: actions/upload-artifact@v4
         with:
-          name: VLab-3D-APK
-          path: VLab_Android_Project/app/build/outputs/apk/debug/app-debug.apk
+          name: Sajjad-Ali-Hospital
+          path: Sajjad_Ali_Hospital.apk
